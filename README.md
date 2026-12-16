@@ -2,10 +2,8 @@
 **Asignatura:** DSY1105 - Desarrollo de Aplicaciones Móviles (Duoc UC)  
 **Evaluación:** Evaluación Parcial 2 - Encargo  
 **Integrantes:**
-- Angelo Olivares (Tech Lead & UI Architect)
-- Marcelo Pincheira (Mobile Data & Native Features Specialist)
-- Nicolas Aceiton (Backend & API Integration Architect)
-- Jordan Olivares (QA, Security & Admin Manager)
+- Nicolas Aceiton
+- Jordan Olivares
 
 ---
 
