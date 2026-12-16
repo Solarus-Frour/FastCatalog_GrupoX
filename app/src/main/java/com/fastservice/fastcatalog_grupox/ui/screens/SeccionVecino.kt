@@ -309,7 +309,9 @@ fun SeccionVecino(viewModel: AlertaViewModel, alertas: List<Alerta>) {
                         value = descripcionTexto,
                         onValueChange = {
                             descripcionTexto = it
-                            if (it.length >= 5) viewModel.limpiarErrores()
+                            if (viewModel.errorDescripcion != null) {
+                                viewModel.limpiarErrorDescripcion()
+                            }
                         },
                         label = { Text("Detalle de la emergencia") },
                         isError = viewModel.errorDescripcion != null,
@@ -506,7 +508,6 @@ fun SeccionVecino(viewModel: AlertaViewModel, alertas: List<Alerta>) {
         }
     }
 }
-
 
 @Composable
 @Preview(showBackground = true)

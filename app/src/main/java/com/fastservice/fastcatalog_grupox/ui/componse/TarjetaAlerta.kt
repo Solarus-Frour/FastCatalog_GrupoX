@@ -50,8 +50,9 @@ fun TarjetaAlerta(alerta: Alerta, onCambiarEstado: ((Int, String) -> Unit)? = nu
     val colorEstado by animateColorAsState(
         targetValue = when (alerta.estado) {
             "ACTIVA" -> MaterialTheme.colorScheme.error
-            "EN PROCESO" -> Color(0xFFFF9800)
-            else -> Color(0xFF2E7D32)
+            "EN ATENCIÓN", "EN PROCESO" -> Color(0xFFFF9800)
+            "RESUELTA" -> Color(0xFF2E7D32)
+            else -> MaterialTheme.colorScheme.secondary
         },
         animationSpec = tween(500),
         label = "colorAnim"
@@ -101,7 +102,7 @@ fun TarjetaAlerta(alerta: Alerta, onCambiarEstado: ((Int, String) -> Unit)? = nu
             Spacer(modifier = Modifier.height(4.dp))
             Text(text = alerta.descripcion, fontSize = 12.sp, color = Color.DarkGray)
 
-            // Evidencia Fotografica Capturada
+            // Evidencia Fotográfica Capturada
             alerta.fotoBitmap?.let { bitmap ->
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(text = "Evidencia Fotográfica Capturada:", fontSize = 10.sp, fontWeight = FontWeight.Bold)
@@ -118,20 +119,25 @@ fun TarjetaAlerta(alerta: Alerta, onCambiarEstado: ((Int, String) -> Unit)? = nu
                 )
             }
 
-            // Botón de acción abajo en la tarjeta (Acorde al tamaño)
+            // Botones de acción según estado actual
             if (alerta.estado == "ACTIVA" && onCambiarEstado != null) {
                 Spacer(modifier = Modifier.height(8.dp))
                 Button(
-                    onClick = { onCambiarEstado(alerta.id, "EN PROCESO") },
+                    onClick = { onCambiarEstado(alerta.id, "EN ATENCIÓN") },
                     colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFFF9800)),
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(38.dp),
                     shape = RoundedCornerShape(8.dp)
                 ) {
-                    Text("🚨 En camino a asistir / En Proceso", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                    Text(
+                        "🚨 Tomar en Atención",
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = Color.White
+                    )
                 }
-            } else if (alerta.estado == "EN PROCESO" && onCambiarEstado != null) {
+            } else if ((alerta.estado == "EN ATENCIÓN" || alerta.estado == "EN PROCESO") && onCambiarEstado != null) {
                 Spacer(modifier = Modifier.height(8.dp))
                 Button(
                     onClick = { onCambiarEstado(alerta.id, "RESUELTA") },
@@ -141,7 +147,12 @@ fun TarjetaAlerta(alerta: Alerta, onCambiarEstado: ((Int, String) -> Unit)? = nu
                         .height(38.dp),
                     shape = RoundedCornerShape(8.dp)
                 ) {
-                    Text("✅ Marcar como Resuelta / Cerrada", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                    Text(
+                        "✅ Marcar como Resuelta",
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = Color.White
+                    )
                 }
             }
 
